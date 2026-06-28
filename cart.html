@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Your Cart 🛒</h1>
+<a href="index.html">Back to Shop</a>
+
+<div id="cart-items"></div>
+<h2 id="total"></h2>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let total = 0;
+
+const container = document.getElementById("cart-items");
+
+cart.forEach(id => {
+  fetch(`https://dummyjson.com/products/${id}`)
+    .then(res => res.json())
+    .then(product => {
+      total += product.price;
+
+      const div = document.createElement("div");
+      div.innerHTML = `
+        <h3>${product.title}</h3>
+        <p>₹${product.price}</p>
+      `;
+
+      container.appendChild(div);
+      document.getElementById("total").innerText = "Total: ₹" + total;
+    });
+});
+</script>
+
+</body>
+</html>
